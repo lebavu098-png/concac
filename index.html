@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ Tay Công Thức Toán 9 (Bài 1 – Bài 16) | Ôn Tập GHK1</title>
+  <!-- KaTeX CDN để hiển thị công thức toán học chuẩn đẹp -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}] });"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --primary-dark: #1d4ed8;
+      --accent: #0d9488;
+      --accent-light: #f0fdfa;
+      --warn: #d97706;
+      --warn-light: #fffbeb;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1a2642;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #263554;
+      --primary: #3b82f6;
+      --primary-light: rgba(59, 130, 246, 0.15);
+      --primary-dark: #60a5fa;
+      --accent: #14b8a6;
+      --accent-light: rgba(20, 184, 166, 0.15);
+      --warn: #f59e0b;
+      --warn-light: rgba(245, 158, 11, 0.15);
+      --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Popup khuyên xoay ngang màn hình */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      max-width: 440px;
+      width: 100%;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    }
+
+    .phone-rotate-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: tiltPhone 2.2s ease-in-out infinite;
+    }
+
+    @keyframes tiltPhone {
+      0%, 100% { transform: rotate(0deg); }
+      40%, 60% { transform: rotate(-90deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Header & Controls */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+    }
+
+    .brand h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .tool-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .tool-btn:hover, .tool-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+      scrollbar-width: thin;
+    }
+
+    .chip {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Main Content */
+    main {
+      padding: 32px 0 64px;
+    }
+
+    .chapter-banner {
+      margin: 28px 0 18px;
+      padding: 14px 20px;
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chapter-banner h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    /* Card Grid Layout */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 540px) {
+      .lessons-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .lesson-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .lesson-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .lesson-title {
+      font-size: 1.16rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .formula-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.96rem;
+      overflow-x: auto;
+    }
+
+    .formula-box ul, .method-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .method-box {
+      background: var(--accent-light);
+      border: 1px solid rgba(13, 148, 136, 0.25);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.94rem;
+    }
+
+    .method-box .section-label {
+      color: var(--accent);
+    }
+
+    .example-box {
+      background: var(--warn-light);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.93rem;
+    }
+
+    .example-box .section-label {
+      color: var(--warn);
+    }
+
+    body.hide-examples .example-wrapper {
+      display: none;
+    }
+
+    /* Table View Mode */
+    .table-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+      margin-top: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 960px;
+    }
+
+    th, td {
+      padding: 16px 18px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:hover td {
+      background: var(--surface-alt);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: var(--surface);
+    }
+
+    @media print {
+      header, .modal-backdrop, footer { display: none !important; }
+      .lessons-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .lesson-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Popup khuyên xoay ngang màn hình -->
+  <div id="rotateModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="phone-rotate-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+      </div>
+      <h2>Mẹo xem thoải mái hơn!</h2>
+      <p>Nếu bạn đang dùng điện thoại, hãy <strong>xoay ngang màn hình</strong> để không gian hiển thị rộng rãi, nhìn rõ trọn vẹn các công thức Toán và bảng tổng hợp từ Bài 1 đến Bài 16 nhé.</p>
+      <button id="closeModalBtn" class="btn-primary">Đã hiểu, bắt đầu ôn tập</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <h1>📐 Sổ Tay Công Thức Toán 9 (Bài 1 – Bài 16)</h1>
+          <p>Tổng hợp đầy đủ công thức, phương pháp giải & ví dụ ôn thi Giữa Học Kì I</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" placeholder="Tìm bài, công thức (VD: căn bậc hai, thế, tích...)" />
+          </div>
+
+          <button id="viewToggleBtn" class="tool-btn" title="Chuyển đổi dạng thẻ và bảng">
+            📋 Chế độ: Dạng Thẻ
+          </button>
+
+          <button id="exampleToggleBtn" class="tool-btn active" title="Ẩn hoặc hiện ví dụ minh họa">
+            💡 Ví dụ: Đang hiện
+          </button>
+
+          <button id="themeToggleBtn" class="tool-btn" title="Đổi giao diện Sáng / Tối">
+            🌙 Giao diện tối
+          </button>
+
+          <button onclick="window.print()" class="tool-btn" title="In tài liệu">
+            🖨️ In / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="filter-bar" id="filterBar">
+        <button class="chip active" data-chapter="all">Tất cả (16 Bài)</button>
+        <button class="chip" data-chapter="1">Chương I: Hệ PT Bậc Nhất Hai Ẩn (Bài 1–5)</button>
+        <button class="chip" data-chapter="2">Chương II: PT & BPT Bậc Nhất Một Ẩn (Bài 6–10)</button>
+        <button class="chip" data-chapter="3">Chương III: Căn Bậc Hai & Căn Thức (Bài 11–16)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" id="contentArea"></main>
+
+  <footer>
+    Tài liệu tổng hợp ôn tập Toán 9 Giữa Học Kì I • Hiển thị chuẩn công thức bằng KaTeX
+  </footer>
+
+  <script>
+    const lessonsData = [
+      // CHƯƠNG I: BÀI 1 - BÀI 5
+      {
+        id: 1,
+        chapter: "1",
+        chapterName: "Chương I: Phương trình và Hệ phương trình bậc nhất hai ẩn",
+        title: "Bài 1: Khái niệm phương trình bậc nhất hai ẩn",
+        formulas: [
+          "<strong>Dạng tổng quát:</strong> $ax + by = c$, trong đó $a, b, c$ là các số đã biết ($a \\neq 0$ hoặc $b \\neq 0$).",
+          "<strong>Nghiệm của phương trình:</strong> Cặp số $(x_0; y_0)$ được gọi là nghiệm nếu $ax_0 + by_0 = c$ là đẳng thức đúng.",
+          "<strong>Biểu diễn hình học:</strong> Tập nghiệm là đường thẳng $ax + by = c$ trên mặt phẳng tọa độ $Oxy$."
+        ],
+        methods: [
+          "<strong>Kiểm tra cặp số $(x_0; y_0)$ có là nghiệm không:</strong> Thay $x = x_0, y = y_0$ vào vế trái; nếu kết quả bằng vế phải thì đó là nghiệm.",
+          "<strong>Viết nghiệm tổng quát:</strong> Rút $y$ theo $x$ (nếu $b \\neq 0$): $y = \\frac{c - ax}{b}$, nghiệm tổng quát là $\\left(x; \\frac{c - ax}{b}\\right)$ với $x \\in \\mathbb{R}$."
+        ],
+        example: "Kiểm tra $(-5; 1)$ có là nghiệm của $2x - 3y = -13$ không?<br>Thay $x = -5, y = 1$: $2(-5) - 3(1) = -10 - 3 = -13$ (Đúng). Vậy $(-5; 1)$ là một nghiệm."
+      },
+      {
+        id: 2,
+        chapter: "1",
+        chapterName: "Chương I: Phương trình và Hệ phương trình bậc nhất hai ẩn",
+        title: "Bài 2: Hệ hai phương trình bậc nhất hai ẩn",
+        formulas: [
+          "<strong>Dạng tổng quát:</strong> $\\begin{cases} ax + by = c \\\\ a'x + b'y = c' \\end{cases}$",
+          "<strong>Nghiệm của hệ:</strong> Cặp số $(x_0; y_0)$ đồng thời là nghiệm của cả hai phương trình trong hệ."
+        ],
+        methods: [
+          "<strong>Nhận biết số nghiệm qua vị trí tương đối hai đường thẳng $(d)$ và $(d')$:</strong>",
+          "• Cắt nhau ($\\frac{a}{a'} \\neq \\frac{b}{b'}$): Hệ có <strong>1 nghiệm duy nhất</strong>.",
+          "• Song song ($\\frac{a}{a'} = \\frac{b}{b'} \\neq \\frac{c}{c'}$): Hệ <strong>vô nghiệm</strong>.",
+          "• Trùng nhau ($\\frac{a}{a'} = \\frac{b}{b'} = \\frac{c}{c'}$): Hệ có <strong>vô số nghiệm</strong>."
+        ],
+        example: "Hệ $\\begin{cases} x + 2y = 3 \\\\ 2x - y = -4 \\end{cases}$ có $\\frac{1}{2} \\neq \\frac{2}{-1}$ nên có nghiệm duy nhất $(-1; 2)$."
+      },
+      {
+        id: 3,
+        chapter: "1",
+        chapterName: "Chương I: Phương trình và Hệ phương trình bậc nhất hai ẩn",
+        title: "Bài 3: Giải hệ phương trình bằng phương pháp thế",
+        formulas: [
+          "<strong>Quy tắc thế:</strong> Biến đổi hệ đã cho thành hệ mới tương đương trong đó có một phương trình chỉ còn một ẩn."
+        ],
+        methods: [
+          "<strong>Bước 1:</strong> Từ một phương trình của hệ, biểu diễn một ẩn theo ẩn kia (ưu tiên chọn ẩn có hệ số bằng $1$ hoặc $-1$).",
+          "<strong>Bước 2:</strong> Thế biểu thức vừa tìm được vào phương trình còn lại để được phương trình một ẩn.",
+          "<strong>Bước 3:</strong> Giải phương trình một ẩn đó, rồi thay ngược lại để tìm ẩn còn lại và kết luận nghiệm $(x; y)$."
+        ],
+        example: "Giải $\\begin{cases} x + y = 5 \\\\ 4x - 3y = -1 \\end{cases} \\Leftrightarrow \\begin{cases} x = 5 - y \\\\ 4(5 - y) - 3y = -1 \\end{cases} \\Leftrightarrow \\begin{cases} x = 5 - y \\\\ -7y = -21 \\end{cases} \\Leftrightarrow \\begin{cases} y = 3 \\\\ x = 2 \\end{cases}$."
+      },
+      {
+        id: 4,
+        chapter: "1",
+        chapterName: "Chương I: Phương trình và Hệ phương trình bậc nhất hai ẩn",
+        title: "Bài 4: Giải hệ phương trình bằng phương pháp cộng đại số",
+        formulas: [
+          "<strong>Quy tắc cộng đại số:</strong> Cộng hoặc trừ từng vế hai phương trình của hệ để khử bớt một ẩn."
+        ],
+        methods: [
+          "<strong>Bước 1:</strong> Nhân hai vế của mỗi phương trình với số thích hợp (nếu cần) sao cho các hệ số của một ẩn nào đó bằng nhau hoặc đối nhau.",
+          "<strong>Bước 2:</strong> Nếu hệ số <strong>đối nhau</strong> thì <strong>cộng</strong> từng vế; nếu hệ số <strong>bằng nhau</strong> thì <strong>trừ</strong> từng vế hai phương trình.",
+          "<strong>Bước 3:</strong> Giải phương trình một ẩn thu được, thế vào một trong hai phương trình đầu để tìm ẩn còn lại."
+        ],
+        example: "Giải $\\begin{cases} -2x + 3y = 5 \\\\ 4x - 3y = -1 \\end{cases}$. Cộng từng vế: $2x = 4 \\Rightarrow x = 2$. Thay vào PT(1): $-2(2) + 3y = 5 \\Rightarrow y = 3$."
+      },
+      {
+        id: 5,
+        chapter: "1",
+        chapterName: "Chương I: Phương trình và Hệ phương trình bậc nhất hai ẩn",
+        title: "Bài 5: Giải bài toán bằng cách lập hệ phương trình",
+        formulas: [
+          "<strong>Toán hình chữ nhật:</strong> Chu vi $P = 2(a + b)$; Nửa chu vi $a + b = \\frac{P}{2}$; Diện tích $S = a \\cdot b$.",
+          "<strong>Toán chuyển động:</strong> $S = v \\cdot t \\Rightarrow v = \\frac{S}{t}, \\; t = \\frac{S}{v}$.",
+          "<strong>Toán tỉ lệ phần trăm:</strong> Vượt mức $a\\%$ thì sản lượng mới là $(100\\% + a\\%) \\cdot x = (1 + 0,01a)x$."
+        ],
+        methods: [
+          "<strong>Bước 1:</strong> Chọn hai ẩn số ($x, y$) và đặt điều kiện thích hợp cho ẩn (độ dài $> 0$, số lượng $\\in \\mathbb{N}^*$,...).",
+          "<strong>Bước 2:</strong> Biểu diễn các đại lượng chưa biết theo hai ẩn và các số liệu đã cho.",
+          "<strong>Bước 3:</strong> Lập hệ gồm hai phương trình bậc nhất hai ẩn.",
+          "<strong>Bước 4:</strong> Giải hệ phương trình, kiểm tra điều kiện và kết luận."
+        ],
+        example: "Hai tổ sản xuất 800 chi tiết. Tháng sau tổ 1 vượt $15\\%$, tổ 2 vượt $20\\%$ nên đạt 945 chi tiết:<br>$\\begin{cases} x + y = 800 \\\\ 1,15x + 1,2y = 945 \\end{cases} \\Rightarrow \\begin{cases} x = 300 \\\\ y = 500 \\end{cases}$."
+      },
+
+      // CHƯƠNG II: BÀI 6 - BÀI 10
+      {
+        id: 6,
+        chapter: "2",
+        chapterName: "Chương II: Phương trình và Bất phương trình bậc nhất một ẩn",
+        title: "Bài 6: Phương trình tích quy về phương trình bậc nhất",
+        formulas: [
+          "<strong>Công thức giải phương trình tích:</strong> $$A(x) \\cdot B(x) = 0 \\Leftrightarrow A(x) = 0 \\text{ hoặc } B(x) = 0$$",
+          "<strong>Các hằng đẳng thức hay dùng:</strong><br>• $A^2 - B^2 = (A - B)(A + B)$<br>• $A^2 \\pm 2AB + B^2 = (A \\pm B)^2$"
+        ],
+        methods: [
+          "<strong>Trường hợp 1 (Đã có dạng tích):</strong> Cho từng nhân tử bằng $0$ rồi giải các phương trình bậc nhất.",
+          "<strong>Trường hợp 2 (Chưa có dạng tích):</strong> Chuyển toàn bộ hạng tử sang vế trái (vế phải bằng $0$), phân tích vế trái thành nhân tử (đặt nhân tử chung, nhóm hạng tử, dùng hằng đẳng thức) rồi giải."
+        ],
+        example: "Giải $(x^2 - 9)(4 - x) = 0 \\Leftrightarrow (x - 3)(x + 3)(4 - x) = 0 \\Leftrightarrow x = 3$ hoặc $x = -3$ hoặc $x = 4$."
+      },
+      {
+        id: 7,
+        chapter: "2",
+        chapterName: "Chương II: Phương trình và Bất phương trình bậc nhất một ẩn",
+        title: "Bài 7: Phương trình chứa ẩn ở mẫu",
+        formulas: [
+          "<strong>Điều kiện xác định (ĐKXĐ):</strong> Cho tất cả các mẫu thức khác $0$: $M_1(x) \\neq 0, \\; M_2(x) \\neq 0, \\dots$"
+        ],
+        methods: [
+          "<strong>Bước 1:</strong> Tìm ĐKXĐ của phương trình (phân tích mẫu thành nhân tử trước nếu cần).",
+          "<strong>Bước 2:</strong> Quy đồng mẫu thức hai vế rồi khử mẫu (dùng dấu suy ra $\\Rightarrow$).",
+          "<strong>Bước 3:</strong> Giải phương trình vừa nhận được.",
+          "<strong>Bước 4:</strong> Đối chiếu giá trị tìm được với ĐKXĐ: thỏa mãn thì <strong>nhận</strong>, vi phạm thì <strong>loại</strong>."
+        ],
+        example: "Giải $\\frac{2}{1+x} = \\frac{1}{3-7x}$. ĐKXĐ: $x \\neq -1$ và $x \\neq \\frac{3}{7}$.<br>Quy đồng khử mẫu $\\Rightarrow 2(3 - 7x) = 1 + x \\Leftrightarrow 6 - 14x = 1 + x \\Leftrightarrow x = \\frac{1}{3}$ (Thỏa mãn ĐKXĐ)."
+      },
+      {
+        id: 8,
+        chapter: "2",
+        chapterName: "Chương II: Phương trình và Bất phương trình bậc nhất một ẩn",
+        title: "Bài 8: Liên hệ giữa thứ tự và phép cộng",
+        formulas: [
+          "<strong>Khái niệm BĐT:</strong> Hệ thức dạng $a < b$ (hoặc $a > b, \\; a \\le b, \\; a \\ge b$).",
+          "<strong>Tính chất cộng:</strong> Với mọi số $c$:<br>• Nếu $a < b$ thì $a + c < b + c$<br>• Nếu $a \\le b$ thì $a + c \\le b + c$"
+        ],
+        methods: [
+          "<strong>Quy tắc:</strong> Khi cộng cùng một số (dương hoặc âm) vào cả hai vế của một bất đẳng thức, ta được bất đẳng thức mới <strong>cùng chiều</strong> với bất đẳng thức đã cho.",
+          "<strong>Tính chất bắc cầu:</strong> Nếu $a < b$ và $b < c$ thì $a < c$."
+        ],
+        example: "Cho $m > n$. Cộng $3$ vào hai vế: $m + 3 > n + 3$. Vì $n + 4 > n + 3$ nên $m + 4 > n + 3$."
+      },
+      {
+        id: 9,
+        chapter: "2",
+        chapterName: "Chương II: Phương trình và Bất phương trình bậc nhất một ẩn",
+        title: "Bài 9: Liên hệ giữa thứ tự và phép nhân",
+        formulas: [
+          "<strong>Nhân với số dương ($c > 0$):</strong> $a < b \\Rightarrow ac < bc$ (<strong>Giữ nguyên chiều</strong>).",
+          "<strong>Nhân với số âm ($c < 0$):</strong> $a < b \\Rightarrow ac > bc$ (<strong>Đổi chiều BĐT</strong>)."
+        ],
+        methods: [
+          "<strong>Chứng minh bất đẳng thức:</strong><br>• Kết hợp tính chất cộng và nhân để biến đổi từ giả thiết sang điều phải chứng minh.<br>• Hoặc xét hiệu $A - B$ và đưa về dạng bình phương luôn không âm: $X^2 \\ge 0$."
+        ],
+        example: "Cho $a < b$. Nhân hai vế với $-3 < 0$ (đổi chiều): $-3a > -3b$. Cộng $5$ vào hai vế: $-3a + 5 > -3b + 5$."
+      },
+      {
+        id: 10,
+        chapter: "2",
+        chapterName: "Chương II: Phương trình và Bất phương trình bậc nhất một ẩn",
+        title: "Bài 10: Bất phương trình bậc nhất một ẩn",
+        formulas: [
+          "<strong>Dạng chuẩn:</strong> $ax + b > 0$ (hoặc $< 0, \\; \\ge 0, \\; \\le 0$) với $a, b$ là số đã cho và $a \\neq 0$.",
+          "<strong>Từ khóa toán thực tế:</strong><br>• <em>\"Tối đa\", \"nhiều nhất\", \"không quá\"</em> $\\rightarrow$ dùng dấu $\\le$.<br>• <em>\"Tối thiểu\", \"ít nhất\", \"không ít hơn\"</em> $\\rightarrow$ dùng dấu $\\ge$."
+        ],
+        methods: [
+          "<strong>Quy tắc chuyển vế:</strong> Chuyển hạng tử từ vế này sang vế kia phải <strong>đổi dấu</strong> hạng tử đó (giữ nguyên chiều BPT).",
+          "<strong>Quy tắc nhân/chia:</strong> Chia cả hai vế cho hệ số $a$: nếu $a > 0$ thì <strong>giữ chiều</strong>; nếu $a < 0$ thì bắt buộc <strong>đổi chiều</strong> BPT."
+        ],
+        example: "Giải $12 - 3x > 0 \\Leftrightarrow -3x > -12 \\Leftrightarrow x < \\frac{-12}{-3}$ (đổi chiều vì chia cho $-3 < 0$) $\\Leftrightarrow x < 4$."
+      },
+
+      // CHƯƠNG III: BÀI 11 - BÀI 16
+      {
+        id: 11,
+        chapter: "3",
+        chapterName: "Chương III: Căn bậc hai và Căn thức bậc hai",
+        title: "Bài 11: Khái niệm căn bậc hai số học",
+        formulas: [
+          "<strong>Căn bậc hai của số $a \\ge 0$:</strong> Là số $x$ sao cho $x^2 = a$.<br>• Số dương $a$ có đúng hai căn bậc hai đối nhau là $\\sqrt{a}$ và $-\\sqrt{a}$.<br>• Số $0$ có một căn bậc hai là $0$. Số âm không có căn bậc hai.",
+          "<strong>Căn bậc hai số học:</strong> Với $a \\ge 0$, số $\\sqrt{a}$ được gọi là căn bậc hai số học của $a$: $$x = \\sqrt{a} \\Leftrightarrow \\begin{cases} x \\ge 0 \\\\ x^2 = a \\end{cases}$$",
+          "<strong>So sánh căn bậc hai:</strong> Với $a, b \\ge 0$: $a < b \\Leftrightarrow \\sqrt{a} < \\sqrt{b}$."
+        ],
+        methods: [
+          "<strong>Tính giá trị căn số học:</strong> Phân tích số dưới dấu căn thành bình phương của một số không âm: $\\sqrt{k^2} = k$ ($k \\ge 0$).",
+          "<strong>So sánh số ngoài căn và trong căn:</strong> Đưa số ngoài căn vào trong căn bằng cách bình phương lên ($k = \\sqrt{k^2}$ với $k \\ge 0$) rồi so sánh hai biểu thức dưới dấu căn."
+        ],
+        example: "Tính $\\sqrt{13^2 - 12^2} = \\sqrt{169 - 144} = \\sqrt{25} = 5$.<br>So sánh $3$ và $\\sqrt{10}$: Ta có $3 = \\sqrt{9} < \\sqrt{10}$ nên $3 < \\sqrt{10}$."
+      },
+      {
+        id: 12,
+        chapter: "3",
+        chapterName: "Chương III: Căn bậc hai và Căn thức bậc hai",
+        title: "Bài 12: Căn thức bậc hai và điều kiện xác định",
+        formulas: [
+          "<strong>Căn thức bậc hai:</strong> Với $A$ là một biểu thức đại số, $\\sqrt{A}$ gọi là căn thức bậc hai của $A$.",
+          "<strong>Điều kiện xác định (có nghĩa):</strong> $$\\sqrt{A} \\text{ xác định} \\Leftrightarrow A \\ge 0$$",
+          "<strong>Bình phương của căn thức:</strong> $(\\sqrt{A})^2 = A$ (với $A \\ge 0$)."
+        ],
+        methods: [
+          "<strong>Tìm ĐKXĐ của $\\sqrt{A}$:</strong> Giải bất phương trình $A \\ge 0$.",
+          "<strong>Lưu ý dạng phân thức chứa căn:</strong><br>• $\\frac{1}{\\sqrt{A}}$ xác định $\\Leftrightarrow A > 0$ (mẫu phải khác $0$).<br>• $\\sqrt{\\frac{1}{A}}$ xác định $\\Leftrightarrow A > 0$."
+        ],
+        example: "Tìm ĐKXĐ của $\\sqrt{9 - 3x}$:<br>Biểu thức xác định khi $9 - 3x \\ge 0 \\Leftrightarrow -3x \\ge -9 \\Leftrightarrow x \\le 3$."
+      },
+      {
+        id: 13,
+        chapter: "3",
+        chapterName: "Chương III: Căn bậc hai và Căn thức bậc hai",
+        title: "Bài 13: Hằng đẳng thức $\\sqrt{A^2} = |A|$",
+        formulas: [
+          "<strong>Hằng đẳng thức trọng tâm:</strong> $$\\sqrt{A^2} = |A| = \\begin{cases} A & \\text{nếu } A \\ge 0 \\\\ -A & \\text{nếu } A < 0 \\end{cases}$$"
+        ],
+        methods: [
+          "<strong>Bước 1:</strong> Đưa biểu thức dưới dấu căn về dạng bình phương $A^2$.",
+          "<strong>Bước 2:</strong> Áp dụng $\\sqrt{A^2} = |A|$ (tuyệt đối không bỏ ngay dấu giá trị tuyệt đối khi chưa xét dấu).",
+          "<strong>Bước 3:</strong> So sánh các số hạng bên trong $|A|$ để xác định $A \\ge 0$ hay $A < 0$, sau đó phá dấu giá trị tuyệt đối."
+        ],
+        example: "Rút gọn $\\sqrt{(2 - \\sqrt{5})^2} = |2 - \\sqrt{5}|$.<br>Vì $2 = \\sqrt{4} < \\sqrt{5}$ nên $2 - \\sqrt{5} < 0 \\Rightarrow |2 - \\sqrt{5}| = \\sqrt{5} - 2$."
+      },
+      {
+        id: 14,
+        chapter: "3",
+        chapterName: "Chương III: Căn bậc hai và Căn thức bậc hai",
+        title: "Bài 14: Liên hệ giữa phép nhân và phép khai phương",
+        formulas: [
+          "<strong>Khai phương một tích:</strong> Với $A \\ge 0, B \\ge 0$: $$\\sqrt{A \\cdot B} = \\sqrt{A} \\cdot \\sqrt{B}$$",
+          "<strong>Nhân các căn bậc hai:</strong> Với $A \\ge 0, B \\ge 0$: $$\\sqrt{A} \\cdot \\sqrt{B} = \\sqrt{A \\cdot B}$$"
+        ],
+        methods: [
+          "<strong>Khai phương một tích:</strong> Tách các thừa số dưới dấu căn thành các số chính phương rồi khai phương từng số.",
+          "<strong>Nhân các căn thức:</strong> Gom các biểu thức không âm vào chung một dấu căn, nhân lại thành số chính phương rồi khai phương."
+        ],
+        example: "Tính $\\sqrt{3} \\cdot \\sqrt{27} = \\sqrt{3 \\cdot 27} = \\sqrt{81} = 9$."
+      },
+      {
+        id: 15,
+        chapter: "3",
+        chapterName: "Chương III: Căn bậc hai và Căn thức bậc hai",
+        title: "Bài 15: Liên hệ giữa phép chia và phép khai phương",
+        formulas: [
+          "<strong>Khai phương một thương:</strong> Với $A \\ge 0, B > 0$: $$\\sqrt{\\frac{A}{B}} = \\frac{\\sqrt{A}}{\\sqrt{B}}$$",
+          "<strong>Chia hai căn bậc hai:</strong> Với $A \\ge 0, B > 0$: $$\\frac{\\sqrt{A}}{\\sqrt{B}} = \\sqrt{\\frac{A}{B}}$$"
+        ],
+        methods: [
+          "<strong>Khai phương một thương:</strong> Khai phương riêng tử số và mẫu số nếu cả hai đều là số chính phương.",
+          "<strong>Chia hai căn thức:</strong> Gom tử và mẫu vào chung một căn lớn, rút gọn phân số bên trong rồi mới khai phương."
+        ],
+        example: "Tính $\\frac{\\sqrt{75}}{\\sqrt{3}} = \\sqrt{\\frac{75}{3}} = \\sqrt{25} = 5$."
+      },
+      {
+        id: 16,
+        chapter: "3",
+        chapterName: "Chương III: Căn bậc hai và Căn thức bậc hai",
+        title: "Bài 16: Đưa thừa số ra ngoài – vào trong dấu căn & Rút gọn",
+        formulas: [
+          "<strong>Đưa thừa số ra ngoài dấu căn:</strong> Với $B \\ge 0$: $$\\sqrt{A^2 B} = |A|\\sqrt{B} = \\begin{cases} A\\sqrt{B} & \\text{nếu } A \\ge 0 \\\\ -A\\sqrt{B} & \\text{nếu } A < 0 \\end{cases}$$",
+          "<strong>Đưa thừa số vào trong dấu căn:</strong><br>• Với $A \\ge 0, B \\ge 0$: $A\\sqrt{B} = \\sqrt{A^2 B}$<br>• Với $A < 0, B \\ge 0$: $A\\sqrt{B} = -\\sqrt{A^2 B}$",
+          "<strong>Cộng/trừ căn thức đồng dạng:</strong> $m\\sqrt{A} + n\\sqrt{A} - p\\sqrt{A} = (m + n - p)\\sqrt{A}$ ($A \\ge 0$)."
+        ],
+        methods: [
+          "<strong>Bước 1:</strong> Phân tích số dưới mỗi dấu căn thành tích của một số chính phương với một số khác.",
+          "<strong>Bước 2:</strong> Đưa các thừa số chính phương ra ngoài dấu căn để làm xuất hiện các căn thức đồng dạng.",
+          "<strong>Bước 3:</strong> Cộng, trừ các hệ số đứng trước căn thức đồng dạng."
+        ],
+        example: "Rút gọn $\\sqrt{48} - 3\\sqrt{75} + \\sqrt{108} = \\sqrt{16\\cdot 3} - 3\\sqrt{25\\cdot 3} + \\sqrt{36\\cdot 3} = 4\\sqrt{3} - 15\\sqrt{3} + 6\\sqrt{3} = -5\\sqrt{3}$."
+      }
+    ];
+
+    // State
+    let currentChapter = "all";
+    let searchQuery = "";
+    let isTableView = false;
+
+    const contentArea = document.getElementById("contentArea");
+    const searchInput = document.getElementById("searchInput");
+    const filterBar = document.getElementById("filterBar");
+    const viewToggleBtn = document.getElementById("viewToggleBtn");
+    const exampleToggleBtn = document.getElementById("exampleToggleBtn");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const rotateModal = document.getElementById("rotateModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    // Modal xoay ngang
+    closeModalBtn.addEventListener("click", () => {
+      rotateModal.classList.add("hidden");
+    });
+
+    rotateModal.addEventListener("click", (e) => {
+      if (e.target === rotateModal) rotateModal.classList.add("hidden");
+    });
+
+    // Render KaTeX safely
+    function typesetMath() {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(contentArea, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // Filter data
+    function getFilteredLessons() {
+      return lessonsData.filter((lesson) => {
+        const matchChapter = currentChapter === "all" || lesson.chapter === currentChapter;
+        const q = searchQuery.toLowerCase().trim();
+        if (!q) return matchChapter;
+
+        const haystack = [
+          lesson.title,
+          lesson.chapterName,
+          ...lesson.formulas,
+          ...lesson.methods,
+          lesson.example
+        ].join(" ").toLowerCase();
+
+        return matchChapter && haystack.includes(q);
+      });
+    }
+
+    // Render UI
+    function render() {
+      const filtered = getFilteredLessons();
+
+      if (filtered.length === 0) {
+        contentArea.innerHTML = `
+          <div class="empty-state">
+            <h3>Không tìm thấy bài học hoặc công thức phù hợp</h3>
+            <p>Hãy thử từ khóa khác (ví dụ: <em>căn bậc hai, thế, tích, điều kiện, bất phương trình...</em>)</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (isTableView) {
+        let rowsHtml = filtered.map((item) => `
+          <tr>
+            <td style="width: 22%;">
+              <span class="lesson-badge">Bài ${item.id}</span>
+              <div style="font-weight: 700; margin-top: 4px;">${item.title.replace(/^Bài \d+:\s*/, "")}</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">${item.chapterName}</div>
+            </td>
+            <td style="width: 30%;">
+              <ul style="padding-left: 16px;">${item.formulas.map(f => `<li style="margin-bottom:6px;">${f}</li>`).join("")}</ul>
+            </td>
+            <td style="width: 28%;">
+              <ul style="padding-left: 16px;">${item.methods.map(m => `<li style="margin-bottom:6px;">${m}</li>`).join("")}</ul>
+            </td>
+            <td class="example-wrapper" style="width: 20%;">
+              <div style="background: var(--warn-light); padding: 10px 12px; border-radius: 10px; font-size: 0.9rem;">
+                ${item.example}
+              </div>
+            </td>
+          </tr>
+        `).join("");
+
+        contentArea.innerHTML = `
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tên Bài Học</th>
+                  <th>Công Thức & Định Nghĩa</th>
+                  <th>Cách Tính & Phương Pháp Giải</th>
+                  <th class="example-wrapper">Ví Dụ Minh Họa</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        // Group by chapter
+        const chapters = ["1", "2", "3"];
+        let html = "";
+
+        chapters.forEach((chapId) => {
+          const chapLessons = filtered.filter(l => l.chapter === chapId);
+          if (chapLessons.length === 0) return;
+
+          html += `
+            <div class="chapter-banner">
+              <h2>${chapLessons[0].chapterName}</h2>
+              <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary);">${chapLessons.length} bài</span>
+            </div>
+            <div class="lessons-grid">
+              ${chapLessons.map(item => `
+                <article class="lesson-card">
+                  <div class="lesson-header">
+                    <div>
+                      <span class="lesson-badge">Bài ${item.id}</span>
+                      <h3 class="lesson-title">${item.title.replace(/^Bài \d+:\s*/, "")}</h3>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="section-label">📌 Công thức & Kiến thức cần nhớ</div>
+                    <div class="formula-box">
+                      <ul>${item.formulas.map(f => `<li>${f}</li>`).join("")}</ul>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="section-label" style="color: var(--accent);">🧭 Cách tính & Phương pháp giải</div>
+                    <div class="method-box">
+                      <ul>${item.methods.map(m => `<li>${m}</li>`).join("")}</ul>
+                    </div>
+                  </div>
+
+                  <div class="example-wrapper">
+                    <div class="section-label" style="color: var(--warn);">✏️ Ví dụ áp dụng</div>
+                    <div class="example-box">${item.example}</div>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          `;
+        });
+
+        contentArea.innerHTML = html;
+      }
+
+      typesetMath();
+    }
+
+    // Event Listeners
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      currentChapter = btn.dataset.chapter;
+      render();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    viewToggleBtn.addEventListener("click", () => {
+      isTableView = !isTableView;
+      viewToggleBtn.textContent = isTableView ? "📊 Chế độ: Bảng Tổng Hợp" : "📋 Chế độ: Dạng Thẻ";
+      viewToggleBtn.classList.toggle("active", isTableView);
+      render();
+    });
+
+    exampleToggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("hide-examples");
+      const isHidden = document.body.classList.contains("hide-examples");
+      exampleToggleBtn.textContent = isHidden ? "💡 Ví dụ: Đang ẩn" : "💡 Ví dụ: Đang hiện";
+      exampleToggleBtn.classList.toggle("active", !isHidden);
+    });
+
+    themeToggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      themeToggleBtn.textContent = isDark ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
